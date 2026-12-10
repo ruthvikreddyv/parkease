@@ -30,9 +30,12 @@ form.addEventListener('submit', async event => {
   submit.disabled = true;
   form.setAttribute('aria-busy', 'true');
   notice.textContent = '';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch('/api/' + form.dataset.mode, {
       method: 'POST',
+      signal: controller.signal,
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(Object.fromEntries(new FormData(form)))
     });
@@ -43,8 +46,11 @@ form.addEventListener('submit', async event => {
     }
     location.assign('/#live');
   } catch {
-    notice.textContent = 'Could not reach ParkEase. Check your connection and try again.';
+    notice.textContent = controller.signal.aborted
+      ? (form.dataset.mode === 'signup' ? 'The request timed out. Try signing in to check whether your account was created.' : 'Sign-in timed out. Please try again.')
+      : 'Could not reach ParkEase. Check your connection and try again.';
   } finally {
+    clearTimeout(timeout);
     submit.disabled = false;
     form.removeAttribute('aria-busy');
   }
