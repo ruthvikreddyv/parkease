@@ -2,13 +2,24 @@
 
 [Open the ParkEase demo](https://parkease-demo-iota.vercel.app/)
 
+## Hyderabad 3D walkthrough
+
+[Watch the demo](https://parkease-demo-iota.vercel.app/#hyderabad) · [Download MP4](https://parkease-demo-iota.vercel.app/ParkEase-Hyderabad.mp4)
+
+This 46-second concept film follows bay B4 in a fictional 12-bay lot. It illustrates a proposed 100-metre entrance geofence, a 15-minute hold, arrival detection and release after departure. The video uses simulated observations. No mall CCTV access or venue partnership is implied. The 100-metre rule is illustrated in the film only.
+
+## Interactive parking simulation
+
 Explore ten parking bays from the original ParkEase camera project. Search by bay label or occupancy, simulate an arrival or departure, and see the nearest available space update. Restore the snapshot to return to the detector output. Live CCTV monitoring and account-backed reservations are described below.
 
 ## Run the public dashboard
 
 ```sh
+python3 scripts/prepare_demo.py
 python3 -m http.server 8000 --directory public
 ```
+
+The first command joins the files in `media/hyderabad` and verifies the original MP4 checksum. Vercel runs this step automatically.
 
 Open http://localhost:8000. This static-only command runs the saved simulation. Use the API setup below for real accounts and reservations.
 

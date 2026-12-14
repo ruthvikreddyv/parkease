@@ -1,1 +1,11 @@
-{"framework":null,"outputDirectory":"public","rewrites":[{"source":"/api/(.*)","destination":"/api/index"}]}
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "buildCommand": "python3 scripts/prepare_demo.py"
+}

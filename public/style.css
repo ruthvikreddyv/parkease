@@ -17,3 +17,15 @@ button:disabled{opacity:.55;cursor:default}
 .choices button{flex:1;padding:10px;font-weight:600}
 #live-key{font-size:.88rem}
 @media(max-width:550px){.booking-row>*{width:100%}#try-demo{width:100%}}
+
+#hyderabad{display:grid;grid-template-columns:1fr 1.86fr;gap:28px;align-items:center;background:#0b1b2c;color:#f1f8fc;padding:clamp(20px,3vw,36px);margin:24px auto;border-radius:24px}
+#hyderabad>div{min-width:0}
+.tour-label{color:var(--lime);font-size:12px;font-weight:750;letter-spacing:.12em}
+#tour-title{margin:16px 0;font-size:clamp(34px,3.5vw,49px);line-height:1.04;letter-spacing:-.05em}
+.tour-copy p{color:#c1d2e0;margin:0 0 24px}
+.tour-copy a{display:inline-block;background:var(--lime);padding:12px 18px;color:var(--ink);font-weight:700;border-radius:10px;text-decoration:none}
+.tour-copy small,#tour-note{display:block;font-size:13px;color:#bfd1df;margin:12px 0 0}
+#hyderabad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071422;border-radius:12px;outline:1px solid #395066}
+#hyderabad :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+@media(max-width:850px){#hyderabad{grid-template-columns:1fr;gap:20px}#tour-title br{display:none}#tour-title br+*{margin-left:.2em}.tour-copy small{display:inline-block;margin-left:10px}}
+@media(max-width:500px){.tour-copy small{display:block;margin:8px 0 0}#hyderabad{padding:18px}}

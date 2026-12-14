@@ -1,6 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Parking overview</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body>
-<header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a><nav><a href="#capture">Camera capture</a><a href="/login/">Log in</a><a class="button" href="/signup/">Sign up</a></nav></header>
-<main><section class="intro"><div><h1>Parking overview</h1><p>View camera availability and reserve a free bay for 15 minutes.</p></div><a class="sub" href="#capture">View original capture ↓</a></section>
+<header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a><nav><a href="#hyderabad">3D demo</a><a href="/login/">Log in</a><a class="button" href="/signup/">Sign up</a></nav></header>
+<main>
+<section id="hyderabad" aria-labelledby="tour-title">
+  <div class="tour-copy">
+    <span class="tour-label">HYDERABAD &nbsp; / &nbsp; 3D DEMO</span>
+    <h1 id="tour-title">From the gate <br>to bay B4.</h1>
+    <p>See how a driver finds a free space, books within 100 metres of the entrance and parks before the 15-minute hold expires.</p>
+    <a href="/ParkEase-Hyderabad.mp4" download>Download video ↓</a>
+    <small>46 seconds · MP4 · 13 MB</small>
+  </div>
+  <div>
+    <video controls playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Hyderabad parking simulation with on-screen captions" aria-describedby="tour-note">
+      <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
+      <a href="/ParkEase-Hyderabad.mp4">Watch the 3D demo</a>
+    </video>
+    <p id="tour-note">Simulated 12-bay layout and GPS check. No live mall camera feeds.</p>
+  </div>
+</section>
 <section class="panel" id="live"><div class="title"><h2>CCTV parking</h2><small id="feed">Connecting…</small></div>
 <p id="live-message" role="status">Checking the camera feed.</p>
 <div id="live-map" aria-label="Calibrated parking bays"></div>
