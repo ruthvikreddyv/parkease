@@ -4,7 +4,7 @@
 
 ## Hyderabad 3D walkthrough
 
-[Watch the demo](https://parkease-demo-iota.vercel.app/#hyderabad) · [Download MP4](https://parkease-demo-iota.vercel.app/ParkEase-Hyderabad.mp4)
+[Watch the demo](https://parkease-demo-iota.vercel.app/#hyderabad) · [Explore the interactive parking flow](https://parkease-demo-iota.vercel.app/#how-it-works)
 
 This 46-second concept film follows bay B4 in a fictional 12-bay lot. It illustrates a proposed 100-metre entrance geofence, a 15-minute hold, arrival detection and release after departure. The video uses simulated observations. No mall CCTV access or venue partnership is implied. The 100-metre rule is illustrated in the film only.
 

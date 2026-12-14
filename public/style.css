@@ -26,7 +26,7 @@ nav{gap:34px;color:#d9e2ed}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(45px,5.8vw,84px);letter-spacing:-.068em;line-height:1.07;margin:22px 0 16px}
 em{color:var(--lime);font-style:normal}
-.intro p,#hyderabad p{color:#bdccdb;max-width:414px;font-size:18px;line-height:1.6}
+.intro p{color:#bdccdb;max-width:414px;font-size:18px;line-height:1.6}
 .actions{margin-top:30px;gap:22px;font-size:15px}
 .primary,#toggle,#book,#try-demo{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 21px;border-radius:12px;background:var(--lime);color:var(--ink);border:none}
 .primary span{font-size:21px;line-height:1}
@@ -38,8 +38,8 @@ main{padding-top:34px}
 h2{font-size:32px;letter-spacing:-1.4px;line-height:1.16}
 h3{font-size:22px;letter-spacing:-.8px}
 .reset{font-size:14px;color:var(--muted);background:transparent;border:none;padding:10px 4px}
-.layout,#hyderabad,.source{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:22px;margin-top:18px}
-.panel,#hyderabad{border-radius:22px;padding:26px;background:white;border:1px solid #e1e6ed;box-shadow:0 4px 16px #172e4205}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:22px;margin-top:18px}
+.panel{border-radius:22px;padding:26px;background:white;border:1px solid #e1e6ed;box-shadow:0 4px 16px #172e4205}
 .title small,#closest,#available-only{font-size:13px;letter-spacing:0;padding:7px 12px;border-radius:9px;color:var(--muted);background:#edf2f5;border:none}
 #closest{color:var(--green);background:#dcf8eb;min-height:40px}
 .counts{margin:19px 0;gap:0;color:var(--muted);font-size:14px}
@@ -73,7 +73,7 @@ h3{font-size:22px;letter-spacing:-.8px}
 .detail h3{font-size:32px;margin:5px 0 0}
 #status{font-size:14px;color:var(--muted);min-height:23px}
 #toggle{margin-top:18px;width:100%}
-#live,#capture,#hyderabad{margin-top:24px}
+#live{margin-top:24px}
 #live p,.source p{color:var(--muted);margin:14px 0}
 #feed[data-live=true]{color:var(--green)}
 #live-map svg{width:100%;max-height:380px;background:#24363c;border-radius:12px}
@@ -87,14 +87,7 @@ h3{font-size:22px;letter-spacing:-.8px}
 #driver{display:inline-block;margin-left:12px}
 #reservation{background:#eefbd9;padding:16px;border-radius:12px}
 #remaining{display:block}
-#hyderabad{background:var(--ink);color:white;grid-template-columns:1fr 1.65fr;align-items:center;padding:32px}
-#hyderabad video{width:100%;height:auto;border-radius:14px}
-#hyderabad h2{margin-top:14px;font-size:38px}
-#hyderabad p{font-size:16px;margin:16px 0}
-#hyderabad a{color:var(--lime)}
-summary{cursor:pointer;font-weight:700}
-.source{grid-template-columns:1fr 1fr;align-items:center}
-.source img{width:100%;border-radius:12px}
+
 footer{padding:32px 0;color:var(--muted);font-size:14px}
 @media(max-width:980px){.panel{padding:18px}.row{gap:6px}.counts div{flex-direction:column;gap:0}.actions{gap:14px;font-size:14px}.primary{gap:10px;padding:13px}.garage{width:54%}}
 @media(max-width:780px){
@@ -102,11 +95,42 @@ header{height:68px}nav{display:none}.brand{font-size:22px}.brand img{width:32px}
 .hero{display:block}.intro{width:100%;padding:35px 0 0}.intro p{font-size:16px;margin:auto}.intro{text-align:center}.location,.actions{justify-content:center}.location{font-size:10px}.actions{margin-top:20px}
 .garage{display:block;position:relative;width:min(104%,420px);margin:0 auto;right:auto;left:0}.hero:before{inset:40% -25% 0}
 h1{font-size:clamp(42px,11vw,60px);margin:13px 0}h2{font-size:25px}h3{font-size:19px}
-main{padding-top:20px}.layout,#hyderabad,.source{grid-template-columns:100%;gap:14px;margin-top:12px}
-.panel,#hyderabad{padding:16px;border-radius:17px}.title{gap:5px}.title small{font-size:11px;padding:6px}
+main{padding-top:20px}.layout{grid-template-columns:100%;gap:14px;margin-top:12px}
+.panel{padding:16px;border-radius:17px}.title{gap:5px}.title small{font-size:11px;padding:6px}
 .lot{padding:16px 4% 10px}.bay{height:78px;font-size:14px}.bay[data-state=occupied]:before{height:43px;width:23px}.aisle{height:44px}
 .legend{gap:12px;font-size:12px}.counts{margin:14px 0;font-size:13px}
-#hyderabad h2{font-size:30px}.booking-row>*{width:100%}#driver{margin:10px 0 0}#try-demo{width:100%}.detail{margin-top:15px}
+.booking-row>*{width:100%}#driver{margin:10px 0 0}#try-demo{width:100%}.detail{margin-top:15px}
 }
 @media(max-width:380px){.actions{font-size:12px;gap:10px}.watch{gap:5px}.legend{gap:6px;font-size:11px}.panel{padding:12px}.brand{gap:6px}.auth{gap:10px}.title h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}
+#hyderabad{margin:36px 0 18px}
+#hyderabad video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:18px;background:#0b1b2c;border-radius:20px}
+#hyderabad small{background:#e0e7ef}
+#how-it-works{padding:clamp(18px,3vw,36px);border-radius:22px;color:white;background:radial-gradient(ellipse at top right,#20394c,transparent 72%),#0d1929}
+.route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.route-head p,#phase-info p{color:#bdccdb;font-size:15px}
+.journey{--at:8.3333%;position:relative;margin:20px 0 22px;isolation:isolate}
+.road{position:absolute;inset:0;width:100%;height:112px;pointer-events:none}
+.journey ol{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0;list-style:none}
+.journey button{display:grid;justify-items:center;gap:30px;padding:41px 0 10px;width:100%;background:none;border:0;border-radius:8px;color:#c2d0e0}
+.journey button:enabled:hover{box-shadow:none;transform:none;color:white}
+.journey button span{background:#142337;display:grid;place-items:center;font-size:12px;width:30px;height:30px;border-radius:50%;border:2px solid #8ba1b9}
+.journey button[aria-current]{color:var(--lime)}
+.journey button[aria-current] span,.journey button.passed span{border-color:var(--lime);color:var(--lime)}
+.progress{position:absolute;top:54px;left:8.3333%;width:calc(var(--at) - 8.3333%);height:4px;background:var(--lime);box-shadow:0 0 12px #bbff5655}
+.vehicle{position:absolute;pointer-events:none;width:72px;left:var(--at);top:56px;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 4px #07152299)}
+.vehicle svg{display:block;width:100%}
+#phase-info{display:flex;align-items:flex-start;gap:24px;padding:24px;border:1px solid #375066;background:#16283c;border-radius:15px;min-height:146px}
+#phase-info span{color:var(--lime);white-space:nowrap;font:bold 16px/2 monospace}
+#phase-info p{margin-top:6px;max-width:760px}
+@media(max-width:700px){
+#hyderabad h2{font-size:21px}#hyderabad video{border-radius:12px}
+#how-it-works{padding:18px}.route-head{gap:6px}
+.journey{background:repeating-linear-gradient(#99acbf 0 9px,transparent 9px 18px) 29px 0/2px 100% no-repeat,linear-gradient(90deg,#273b51 60px,transparent 60px);border-radius:10px;margin:15px 0}
+.road{display:none}.journey ol{grid-template-columns:1fr}
+.journey button{display:flex;align-items:center;gap:29px;padding:0 15px;height:54px}
+.vehicle{left:30px;top:var(--at);width:50px;transform:translate(-50%,-50%) rotate(90deg)}
+.progress{top:8.3333%;left:28px;width:4px;height:calc(var(--at) - 8.3333%)}
+#phase-info{display:block;padding:14px;min-height:200px}
+#phase-info h3{font-size:19px}#phase-info p{font-size:14px}
+}

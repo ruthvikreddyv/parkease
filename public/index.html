@@ -36,9 +36,47 @@
 <div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
 <a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
 
-<section id="hyderabad"><div><small>HYDERABAD &nbsp; / &nbsp; 46 SEC</small><h2>From the gate<br>to bay B4.</h2><p id="tour-note">Watch a simulated 100-metre booking check and a 15-minute hold in a fictional 12-bay garage. No live mall footage.</p><a href="/ParkEase-Hyderabad.mp4" download>Download MP4 · 13 MB ↓</a></div><video controls playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Hyderabad parking simulation with on-screen captions" aria-describedby="tour-note">
-      <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
-      <a href="/ParkEase-Hyderabad.mp4">Watch the 3D demo</a>
-    </video></section>
-<details id="capture" class="panel"><summary>Behind the simulator</summary><div class="source"><img src="/capture.webp" alt="Original ten-bay camera capture" loading="lazy"><p>The interactive map starts from a saved OpenCV camera snapshot. Changes stay in this browser until you reset or reload. The Hyderabad film shows a separate concept layout.</p></div></details>
+<section id="hyderabad" aria-labelledby="tour-title">
+  <div class="title"><h2 id="tour-title">Hyderabad 3D demo</h2><small>Simulation</small></div>
+  <video controls controlslist="nodownload" playsinline preload="metadata" width="1280" height="720" poster="/poster.webp" aria-label="Simulated parking in Hyderabad with on-screen captions">
+    <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
+  </video>
+</section>
+<section id="how-it-works" aria-labelledby="route-title">
+  <div class="route-head"><h2 id="route-title">How ParkEase works</h2><p>Move along the road or select a step.</p></div>
+  <div class="journey">
+    <svg class="road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs><path id="lane" d="M0 60H1200"/></defs>
+      <use href="#lane" stroke="#54637a" stroke-width="72"/>
+      <use href="#lane" stroke="#26374c" stroke-width="68"/>
+      <use href="#lane" stroke="#8496a9" stroke-width="3" stroke-dasharray="14 14"/>
+    </svg>
+    <div class="progress" aria-hidden="true"></div>
+    <ol>
+      <li><button type="button" data-title="Calibrate the camera" data-detail="An operator outlines each parking bay in an authorised camera view and assigns an ID such as B4." aria-controls="phase-info" aria-current="step"><span>01</span>Map bays</button></li>
+      <li><button type="button" data-title="Check which bays are free" data-detail="The detector checks each outline for a vehicle. ParkEase combines fresh observations with existing reservations to show available bays." aria-controls="phase-info"><span>02</span>Detect</button></li>
+      <li><button type="button" data-title="Enter the 100 m zone" data-detail="In the Hyderabad concept, drivers can browse from anywhere. Booking unlocks when the driver’s GPS position is within 100 metres of the entrance." aria-controls="phase-info"><span>03</span>Approach</button></li>
+      <li><button type="button" data-title="Hold B4 for 15 minutes" data-detail="The server checks that B4 is still free before confirming the reservation. Other drivers see it as booked. An unused hold expires after 15 minutes." aria-controls="phase-info"><span>04</span>Reserve</button></li>
+      <li><button type="button" data-title="Confirm arrival" data-detail="The driver parks in B4. When the camera detects the vehicle, the bay shows as occupied. If the camera feed goes offline, new bookings pause." aria-controls="phase-info"><span>05</span>Park</button></li>
+      <li><button type="button" data-title="Return B4 to the map" data-detail="After the vehicle leaves, a fresh camera reading confirms the bay is empty. When no hold remains, B4 becomes available again." aria-controls="phase-info"><span>06</span>Exit</button></li>
+    </ol>
+    <div class="vehicle" aria-hidden="true">
+      <svg viewBox="0 0 84 46">
+        <rect x="10" y="1" width="15" height="44" rx="4" fill="#050e18"/>
+        <rect x="59" y="1" width="15" height="44" rx="4" fill="#050e18"/>
+        <path d="M4 10Q6 4 14 4H67Q81 5 82 16V30Q81 41 67 42H14Q6 42 4 36Z" fill="#bafa4e" stroke="#e3ffa5" stroke-width="2"/>
+        <path d="M16 9L50 7L64 11Q69 23 64 35L50 39L16 37Q10 23 16 9" fill="#17293e"/>
+        <path d="M21 11L48 10L52 14V32L48 36L21 35Z" fill="#bafa4e"/>
+        <rect x="26" y="13" width="20" height="20" rx="4" fill="#395169"/>
+        <path d="M56 11L63 13L59 32Z" fill="#567691"/>
+        <path d="M77 10L79 17M77 36L79 29" stroke="white" stroke-width="4"/>
+        <path d="M6 10V18M6 28V36" stroke="#ff664b" stroke-width="4"/>
+      </svg>
+    </div>
+  </div>
+  <div id="phase-info" aria-live="polite" aria-atomic="true">
+    <span>01 / 06</span><div><h3>Calibrate the camera</h3><p>An operator outlines each parking bay in an authorised camera view and assigns an ID such as B4.</p></div>
+  </div>
+</section>
+<script type="module" src="/journey.js"></script>
 </main><footer>ParkEase &nbsp; / &nbsp; Hyderabad <a href="#">Back to top ↑</a></footer></body></html>
