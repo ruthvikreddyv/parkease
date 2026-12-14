@@ -13,10 +13,11 @@ async function start() {
     button.className = map ? 'bay' : 'result';
     button.dataset.state = bay.occupied ? 'occupied' : 'available';
     button.dataset.nearest = String(bay === closest);
-    button.textContent = map ? bay.label : bay.label + ' · ' + state;
+    button.textContent = bay.label;
+    button.title = bay.label + ' · ' + state;
     button.setAttribute('aria-label', bay.label + ', ' + state);
     button.setAttribute('aria-pressed', String(selected === bay));
-    button.onclick = () => { selected = bay; render(); byId('toggle').focus(); };
+    button.onclick = () => { selected = bay; render(); byId('toggle').focus({preventScroll:true}); if(window.matchMedia('(max-width:780px)').matches)byId('toggle').scrollIntoView({block:'nearest'}); };
     return button;
   }
   function render() {
@@ -33,8 +34,12 @@ async function start() {
     }
     const query = byId('search').value.trim().toLowerCase();
     const matches = bays.filter(bay => (byId('available-only').getAttribute('aria-pressed')!=='true' || !bay.occupied) && (bay.label + ' ' + (bay.occupied ? 'occupied' : 'available')).toLowerCase().includes(query));
+    for(const button of document.querySelectorAll('.bay')) {
+      button.classList.toggle('dim',!matches.some(b=>b.label===button.textContent));
+    }
     byId('results').replaceChildren(...matches.map(bay => bayButton(bay, false, closest)));
     if (!matches.length) byId('results').textContent = 'No matching bays.';
+    byId('toggle').dataset.busy=String(selected.occupied);
     byId('selection').textContent = 'Bay ' + selected.label;
     byId('status').textContent = selected.occupied ? 'Occupied' : selected === closest ? 'Available · Nearest to entrance' : 'Available';
     byId('toggle').disabled = false;

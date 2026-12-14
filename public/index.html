@@ -1,33 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Parking overview</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body>
-<header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a><nav><a href="#hyderabad">3D demo</a><a href="/login/">Log in</a><a class="button" href="/signup/">Sign up</a></nav></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Hyderabad parking simulator</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body>
+
+<div class="mast">
+<header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a>
+<nav><a href="#map">Simulator</a><a href="#live">Live parking</a><a href="#hyderabad">3D tour</a></nav>
+<div class="auth"><a href="/login/">Log in</a><a class="light" href="/signup/">Sign up</a></div></header>
+<div class="hero"><div class="intro">
+<div class="location"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10Q20 15 12 23Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> HYDERABAD &nbsp; / &nbsp; PARKING DEMO</div>
+<h1>Find your <em>spot.</em></h1>
+<p>Pick a bay, simulate an arrival and see which free space is closest to the entrance.</p>
+<div class="actions"><a class="primary" href="#map">Explore the lot <span>↘</span></a><a class="watch" href="#hyderabad"><i>▶</i> Watch 3D tour</a></div>
+</div><img class="garage" src="/garage.svg" alt="Illustrated parking lot with a highlighted route to an open bay"></div></div>
 <main>
-<section id="hyderabad" aria-labelledby="tour-title">
-  <div class="tour-copy">
-    <span class="tour-label">HYDERABAD &nbsp; / &nbsp; 3D DEMO</span>
-    <h1 id="tour-title">From the gate <br>to bay B4.</h1>
-    <p>See how a driver finds a free space, books within 100 metres of the entrance and parks before the 15-minute hold expires.</p>
-    <a href="/ParkEase-Hyderabad.mp4" download>Download video ↓</a>
-    <small>46 seconds · MP4 · 13 MB</small>
-  </div>
-  <div>
-    <video controls playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Hyderabad parking simulation with on-screen captions" aria-describedby="tour-note">
-      <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
-      <a href="/ParkEase-Hyderabad.mp4">Watch the 3D demo</a>
-    </video>
-    <p id="tour-note">Simulated 12-bay layout and GPS check. No live mall camera feeds.</p>
-  </div>
-</section>
-<section class="panel" id="live"><div class="title"><h2>CCTV parking</h2><small id="feed">Connecting…</small></div>
+<section class="demo" id="map">
+<div class="title"><h2>Parking simulator</h2><button class="reset" id="reset">↺ &nbsp;Reset lot</button></div>
+<div class="layout">
+<article class="panel">
+<div class="title"><h3>Lot overview</h3><small id="mode">Saved snapshot</small></div>
+<div class="counts" aria-live="polite"><div><b id="free">–</b> Available</div><div><b id="busy">–</b> Occupied</div><div><b id="total">–</b> Total bays</div></div>
+<div class="lot"><div class="row" id="rowA"></div><div class="aisle"><span>→</span><span>→</span></div><div class="row" id="rowB"></div><div class="entry">↑ &nbsp; ENTRANCE</div></div>
+<div class="legend"><span>Available</span><span>Occupied</span><span>Selected</span></div>
+</article>
+<aside class="panel">
+<div class="title"><h3>Bay finder</h3><button id="closest" title="Select nearest free bay">Nearest · <b id="near">–</b></button></div>
+<div class="searchbar"><input type="search" aria-label="Search by bay or status" id="search" placeholder="Search bay or status"><button id="available-only" aria-pressed="false">Free only</button></div>
+<div id="results" aria-label="Matching bays"></div>
+<div class="detail"><small>YOUR SELECTION</small><h3 id="selection">Choose a bay</h3><p id="status" role="status">Select a bay on the map.</p><button id="toggle" disabled>Simulate arrival</button></div>
+</aside></div></section>
+<section class="panel" id="live"><div class="title"><h2>Live parking</h2><small id="feed">Connecting…</small></div>
 <p id="live-message" role="status">Checking the camera feed.</p>
 <div id="live-map" aria-label="Calibrated parking bays"></div>
 <p id="live-key" hidden>Green · Free &nbsp; / &nbsp; Amber · Held &nbsp; / &nbsp; Grey · Occupied &nbsp; / &nbsp; Lime outline · Selected</p>
 <div class="booking-row"><label for="live-bay">Parking bay</label><select id="live-bay" disabled></select>
-<button id="book" disabled>Reserve selected bay</button></div><button id="try-demo" hidden>Explore saved simulation ↓</button>
+<button id="book" disabled>Reserve selected bay</button></div><button id="try-demo" hidden>Try the simulator ↑</button>
 <p id="booking-message" aria-live="polite"></p>
 <div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
 <a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
-<details class="demo"><summary>Explore the saved parking simulation</summary><section class="metrics" aria-label="Availability"><div><span>Total spaces</span><strong id="total">—</strong></div><div><span>Available</span><strong id="free">—</strong></div><div><span>Occupied</span><strong id="busy">—</strong></div><div class="highlight"><span>Nearest available</span><strong id="near">—</strong></div></section>
-<section class="workspace"><article class="panel"><div class="title"><h2>Lot map</h2><small id="mode">Saved snapshot</small></div><p>Select a bay to inspect its status.</p><div class="lot"><div class="row" id="rowA"></div><div class="aisle"><span>Drive aisle</span></div><div class="row" id="rowB"></div><div class="entrance">Entrance ↑</div></div><div class="legend"><span>Available</span><span>Occupied</span><span>Nearest</span></div></article>
-<aside class="panel"><h2>Bay finder</h2><label for="search">Search by bay or status</label><input id="search" type="search" placeholder="Try B3 or available"><div class="choices"><button type="button" id="available-only" aria-pressed="false">Free only</button><button type="button" id="closest">Find nearest</button></div><div id="results" aria-label="Matching bays"></div><div class="detail"><h3 id="selection">Select a bay</h3><p id="status" aria-live="polite"></p><button id="toggle" disabled>Change demo occupancy</button></div><button class="quiet" id="reset">Restore saved snapshot</button></aside></section>
-</details><section id="capture" class="panel capture"><img src="/capture.webp" alt="Original ParkEase camera capture of the marked model parking lot"><div><h2>Camera capture</h2><p>The original OpenCV project checks cropped bay images for cars. This demo starts with detector results from the saved crops. You can change a bay to see how availability and the nearest-space recommendation respond.</p><a href="https://github.com/ruthvikreddyv/parkeasee/blob/fe30b60c9e8d86d81a661445b66cc047dfb26aa0/demo.webm">View original recording →</a></div></section></main>
-<footer>ParkEase · Smart parking demo</footer></body></html>
+
+<section id="hyderabad"><div><small>HYDERABAD &nbsp; / &nbsp; 46 SEC</small><h2>From the gate<br>to bay B4.</h2><p id="tour-note">Watch a simulated 100-metre booking check and a 15-minute hold in a fictional 12-bay garage. No live mall footage.</p><a href="/ParkEase-Hyderabad.mp4" download>Download MP4 · 13 MB ↓</a></div><video controls playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Hyderabad parking simulation with on-screen captions" aria-describedby="tour-note">
+      <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
+      <a href="/ParkEase-Hyderabad.mp4">Watch the 3D demo</a>
+    </video></section>
+<details id="capture" class="panel"><summary>Behind the simulator</summary><div class="source"><img src="/capture.webp" alt="Original ten-bay camera capture" loading="lazy"><p>The interactive map starts from a saved OpenCV camera snapshot. Changes stay in this browser until you reset or reload. The Hyderabad film shows a separate concept layout.</p></div></details>
+</main><footer>ParkEase &nbsp; / &nbsp; Hyderabad <a href="#">Back to top ↑</a></footer></body></html>

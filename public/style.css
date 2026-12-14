@@ -1,31 +1,112 @@
-:root{--ink:#192a32;--paper:#f4f5ef;--lime:#ddfa6a;--line:#d5dad4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:0 4%}header,nav,.intro,.title,.legend{display:flex;align-items:center;justify-content:space-between;gap:18px}header{min-height:80px;border-bottom:1px solid var(--line)}a{color:inherit;text-underline-offset:4px}.brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:750;text-decoration:none;letter-spacing:-1.5px}.brand img{width:38px}nav a{text-decoration:none;font-weight:600}.button,button{border:none;border-radius:9px;background:var(--ink);color:white;padding:11px 16px;font:600 .91rem/1.3 inherit;cursor:pointer}.intro{margin:42px 0 26px}.intro h1{font-size:clamp(38px,5vw,62px);line-height:1;letter-spacing:-.065em;margin:0}.intro p,.panel p{color:#526168}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metrics>div,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px}.metrics strong{display:block;font-size:40px;line-height:1.25;letter-spacing:-.06em}.metrics .highlight{background:var(--lime)}.workspace{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0}.panel h2,.panel h3{letter-spacing:-.04em;margin:0}.title small{color:#4e6356}.lot{padding:26px 16px 12px;background:#203239;border-radius:12px;color:white}.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.bay{height:72px;border:2px solid #b4d2c4;color:#dbf2e2;background:#314740;font:bold 17px monospace}.bay[data-state=occupied]{background:repeating-linear-gradient(135deg,#3b464e,#3b464e 6px,#48545c 6px,#48545c 8px);border-color:#88939a;color:white}.bay[data-nearest=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}.bay[aria-pressed=true]{outline:2px solid white;outline-offset:2px}.aisle{text-align:center;border-top:2px dashed #869592;height:0;margin:28px 0}.aisle span{position:relative;top:-14px;background:#203239;padding:0 10px;font:12px monospace}.entrance{text-align:center;margin-top:14px;font-size:13px}.legend{justify-content:flex-start;font-size:13px;margin-top:14px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:#668275;border-radius:2px}.legend span:nth-child(2):before{background:#45505a}.legend span:last-child:before{background:#b4d44b}label{display:block;margin:12px 0 5px;font-size:14px}input{width:100%;border:1px solid #a5b3a9;border-radius:8px;padding:10px;font:inherit}#results{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:114px;overflow:auto;margin:9px 0 16px}.result,.quiet{background:#eef2ec;color:var(--ink);padding:6px;font-size:12px}.detail{border-top:1px solid var(--line);padding-top:15px}.detail p{margin:3px 0 9px}.quiet{margin-top:9px}.capture{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:28px;align-items:center}.capture img{width:100%;border-radius:9px}footer{margin:32px auto;color:#53636b;font-size:14px}.account{max-width:460px;margin:60px auto}.account h1{margin:0}.account button{display:block;margin:18px 0}button:hover,a:hover{filter:brightness(.89)}:focus-visible{outline:3px solid #2875ad;outline-offset:3px}@media(max-width:750px){.workspace,.capture{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.intro .sub{display:none}.intro{margin-top:24px}.panel{padding:16px}.account{margin:28px 4%}.row{gap:5px}.lot{padding-inline:10px}.bay{padding:4px}header nav a:first-child:not(:last-child){display:none}}
-
-.demo{margin:24px 0}.demo>summary{padding:12px 0;font-weight:650;cursor:pointer}
+:root{--ink:#101e30;--lime:#c4fa62;--line:#dbe2e9;--muted:#526476;--green:#087453}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif;background:#f2f5f7;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit;border-radius:11px;padding:12px 16px;border:1px solid var(--line);background:white;min-width:0}
+button,a{font-weight:650;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+button:disabled{opacity:.56;cursor:default}
+button:enabled:hover,.actions a:hover,.light:hover{transform:translateY(-2px);box-shadow:0 5px 15px #001c3417}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #319aff;outline-offset:3px}
+header,.hero,main,footer{width:min(1140px,91%);margin:auto}
+.mast{color:white;background:radial-gradient(ellipse at 80% 56%,#264458 0,transparent 50%),#0d1929;overflow:hidden}
+header,.brand,nav,.auth,.actions,.watch,.location,.title,.legend,.counts,footer,.searchbar,.booking-row{display:flex;align-items:center;gap:16px}
+header,.title,footer{justify-content:space-between}
+header{height:78px;border-bottom:1px solid #ffffff20;font-size:14px;position:relative;z-index:1}
+.brand{font-size:26px;letter-spacing:-1.3px;gap:10px;font-weight:800}
+.brand img{width:37px}
+nav{gap:34px;color:#d9e2ed}
+.auth{gap:24px}
+.light{background:white;color:var(--ink);padding:10px 20px;border-radius:10px}
+.hero{position:relative;display:flex;align-items:center;min-height:404px}
+.intro{width:49%;padding:50px 0 62px;position:relative;z-index:1}
+.location,small,.entry{font-size:12px;letter-spacing:1.5px;font-weight:750;color:var(--lime);gap:8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(45px,5.8vw,84px);letter-spacing:-.068em;line-height:1.07;margin:22px 0 16px}
+em{color:var(--lime);font-style:normal}
+.intro p,#hyderabad p{color:#bdccdb;max-width:414px;font-size:18px;line-height:1.6}
+.actions{margin-top:30px;gap:22px;font-size:15px}
+.primary,#toggle,#book,#try-demo{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 21px;border-radius:12px;background:var(--lime);color:var(--ink);border:none}
+.primary span{font-size:21px;line-height:1}
+.watch{gap:10px}
+.watch i{display:grid;place-items:center;width:32px;height:32px;border:1px solid #93a9bc;border-radius:100%;font-style:normal;font-size:12px;padding-left:2px}
+.garage{position:absolute;width:58%;right:-3%;filter:drop-shadow(0 18px 14px #020d1e66)}
+.hero:before{content:"";position:absolute;inset:0 -25% 0 34%;background:repeating-linear-gradient(26deg,#addef51a 0 1px,transparent 1px 40px),repeating-linear-gradient(-26deg,#addef51a 0 1px,transparent 1px 40px);mask-image:radial-gradient(ellipse,#000,transparent 73%)}
+main{padding-top:34px}
+h2{font-size:32px;letter-spacing:-1.4px;line-height:1.16}
+h3{font-size:22px;letter-spacing:-.8px}
+.reset{font-size:14px;color:var(--muted);background:transparent;border:none;padding:10px 4px}
+.layout,#hyderabad,.source{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:22px;margin-top:18px}
+.panel,#hyderabad{border-radius:22px;padding:26px;background:white;border:1px solid #e1e6ed;box-shadow:0 4px 16px #172e4205}
+.title small,#closest,#available-only{font-size:13px;letter-spacing:0;padding:7px 12px;border-radius:9px;color:var(--muted);background:#edf2f5;border:none}
+#closest{color:var(--green);background:#dcf8eb;min-height:40px}
+.counts{margin:19px 0;gap:0;color:var(--muted);font-size:14px}
+.counts div{flex:1;display:flex;align-items:center;gap:8px}
+.counts b{font-size:25px;color:var(--ink);letter-spacing:-1px}
+#free{color:var(--green)}
+.lot{background:#162539;border-radius:17px;padding:24px 6% 14px}
+.row,#results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.bay{position:relative;background:#193d42;border:1.5px dashed #51c7a5;color:#7decc0;border-radius:9px;padding:0;height:93px;display:grid;place-items:center;font-size:17px}
+.bay[data-state=occupied]{background:#314356;color:white;border:1px solid #526477;font-size:12px;align-content:center;gap:4px}
+.bay[data-state=occupied]:before{content:"";height:56px;width:29px;background:linear-gradient(90deg,#aabbcf,white 20%,#f3f6fa 75%,#8799b0);border:2px solid #d1dfec;border-radius:10px 10px 7px 7px;box-shadow:0 4px 7px #0005,inset 0 10px #c9d5e2,inset 0 19px #23364c,inset 0 -8px #c9d5e2,inset 0 -15px #26384e}
+.bay[aria-pressed=true]{background:var(--lime);color:var(--ink);border:2px solid var(--lime);box-shadow:0 0 18px #c4fa6238}
+.bay.dim{opacity:.42}
+.aisle{height:63px;display:flex;justify-content:space-around;align-items:center;color:#99aabd;font-size:27px;background:repeating-linear-gradient(90deg,#657991 0 15px,transparent 15px 28px) center/100% 2px no-repeat}
+.aisle span{background:#162539;padding:0 12px}
+.entry{text-align:center;margin-top:13px;font-size:11px;color:#cad7e2}
+.legend{justify-content:center;margin-top:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.legend span:before,.result:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#35bb91;margin-right:6px}
+.legend span:nth-child(2):before,.result[data-state=occupied]:before{background:#8593a7}
+.legend span:last-child:before{background:#b2ed45}
+.searchbar{margin:20px 0 14px;gap:8px;font-size:14px}
+#search{flex:1;width:0;padding:12px}
+#available-only{min-height:46px}
+#available-only[aria-pressed=true],.result[aria-pressed=true],#toggle{background:var(--ink);color:white}
+#results{gap:7px;min-height:92px;align-content:start;font-size:14px}
+#results:not(:has(button)){display:block;color:var(--muted)}
+.result{padding:10px 0;font-size:13px}
+.result:before{width:7px;height:7px;margin-right:4px}
+.detail{background:#f2f6f7;border-radius:16px;padding:19px;margin-top:24px}
+.detail small{color:var(--muted);font-size:11px}
+.detail h3{font-size:32px;margin:5px 0 0}
+#status{font-size:14px;color:var(--muted);min-height:23px}
+#toggle{margin-top:18px;width:100%}
+#live,#capture,#hyderabad{margin-top:24px}
+#live p,.source p{color:var(--muted);margin:14px 0}
+#feed[data-live=true]{color:var(--green)}
 #live-map svg{width:100%;max-height:380px;background:#24363c;border-radius:12px}
-#live-map polygon{stroke:white;stroke-width:2}#live-map polygon.available{fill:#48765e;cursor:pointer}
-#live-map polygon.occupied{fill:#645861}#live-map polygon.reserved{fill:#966c22}
+#live-map polygon{stroke:white;stroke-width:2}
+#live-map .available{fill:#23896a;cursor:pointer}
+#live-map .occupied{fill:#505c72}
+#live-map .reserved{fill:#99601f}
+#live-map .chosen{stroke:var(--lime);stroke-width:6}
 #live-map text{text-anchor:middle;dominant-baseline:middle;fill:white;pointer-events:none;font-size:17px}
-#live select{min-width:120px;padding:10px;border:1px solid var(--line);border-radius:8px}
-button:disabled{opacity:.55;cursor:default}
-
-#feed{background:#eef0eb;padding:6px 14px;border-radius:99px;font-weight:700}
-#feed[data-live=true],#try-demo,.choices button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
-#live-map polygon.chosen{stroke:var(--lime);stroke-width:6}
-#remaining{font-size:1.25rem;font-variant-numeric:tabular-nums;display:block}
-#reservation{padding:18px;border-radius:14px;background:#ecf6d4;margin:16px 0}
-.booking-row,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
-.choices button{flex:1;padding:10px;font-weight:600}
-#live-key{font-size:.88rem}
-@media(max-width:550px){.booking-row>*{width:100%}#try-demo{width:100%}}
-
-#hyderabad{display:grid;grid-template-columns:1fr 1.86fr;gap:28px;align-items:center;background:#0b1b2c;color:#f1f8fc;padding:clamp(20px,3vw,36px);margin:24px auto;border-radius:24px}
-#hyderabad>div{min-width:0}
-.tour-label{color:var(--lime);font-size:12px;font-weight:750;letter-spacing:.12em}
-#tour-title{margin:16px 0;font-size:clamp(34px,3.5vw,49px);line-height:1.04;letter-spacing:-.05em}
-.tour-copy p{color:#c1d2e0;margin:0 0 24px}
-.tour-copy a{display:inline-block;background:var(--lime);padding:12px 18px;color:var(--ink);font-weight:700;border-radius:10px;text-decoration:none}
-.tour-copy small,#tour-note{display:block;font-size:13px;color:#bfd1df;margin:12px 0 0}
-#hyderabad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071422;border-radius:12px;outline:1px solid #395066}
-#hyderabad :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
-@media(max-width:850px){#hyderabad{grid-template-columns:1fr;gap:20px}#tour-title br{display:none}#tour-title br+*{margin-left:.2em}.tour-copy small{display:inline-block;margin-left:10px}}
-@media(max-width:500px){.tour-copy small{display:block;margin:8px 0 0}#hyderabad{padding:18px}}
+.booking-row{flex-wrap:wrap}
+#driver{display:inline-block;margin-left:12px}
+#reservation{background:#eefbd9;padding:16px;border-radius:12px}
+#remaining{display:block}
+#hyderabad{background:var(--ink);color:white;grid-template-columns:1fr 1.65fr;align-items:center;padding:32px}
+#hyderabad video{width:100%;height:auto;border-radius:14px}
+#hyderabad h2{margin-top:14px;font-size:38px}
+#hyderabad p{font-size:16px;margin:16px 0}
+#hyderabad a{color:var(--lime)}
+summary{cursor:pointer;font-weight:700}
+.source{grid-template-columns:1fr 1fr;align-items:center}
+.source img{width:100%;border-radius:12px}
+footer{padding:32px 0;color:var(--muted);font-size:14px}
+@media(max-width:980px){.panel{padding:18px}.row{gap:6px}.counts div{flex-direction:column;gap:0}.actions{gap:14px;font-size:14px}.primary{gap:10px;padding:13px}.garage{width:54%}}
+@media(max-width:780px){
+header{height:68px}nav{display:none}.brand{font-size:22px}.brand img{width:32px}.auth{gap:14px}.light{padding:8px 14px}
+.hero{display:block}.intro{width:100%;padding:35px 0 0}.intro p{font-size:16px;margin:auto}.intro{text-align:center}.location,.actions{justify-content:center}.location{font-size:10px}.actions{margin-top:20px}
+.garage{display:block;position:relative;width:min(104%,420px);margin:0 auto;right:auto;left:0}.hero:before{inset:40% -25% 0}
+h1{font-size:clamp(42px,11vw,60px);margin:13px 0}h2{font-size:25px}h3{font-size:19px}
+main{padding-top:20px}.layout,#hyderabad,.source{grid-template-columns:100%;gap:14px;margin-top:12px}
+.panel,#hyderabad{padding:16px;border-radius:17px}.title{gap:5px}.title small{font-size:11px;padding:6px}
+.lot{padding:16px 4% 10px}.bay{height:78px;font-size:14px}.bay[data-state=occupied]:before{height:43px;width:23px}.aisle{height:44px}
+.legend{gap:12px;font-size:12px}.counts{margin:14px 0;font-size:13px}
+#hyderabad h2{font-size:30px}.booking-row>*{width:100%}#driver{margin:10px 0 0}#try-demo{width:100%}.detail{margin-top:15px}
+}
+@media(max-width:380px){.actions{font-size:12px;gap:10px}.watch{gap:5px}.legend{gap:6px;font-size:11px}.panel{padding:12px}.brand{gap:6px}.auth{gap:10px}.title h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}

@@ -37,12 +37,13 @@ function draw() {
   el('try-demo').hidden=state.fresh;
   el('live-message').textContent = state.fresh ? free.length+' of '+bays.length+' bays available.'+(closest?' Nearest: '+closest.id+'.':'') :
     !connected ? 'Connection unavailable. Booking is paused.' :
-    !state.configured ? 'Live parking is not configured. Explore the saved simulation below.' :
+    !state.configured ? 'No camera is connected. Reservations are paused.' :
     'Waiting for current CCTV observations. Reservations are paused.';
   const select = el('live-bay');
   select.replaceChildren(...(state.fresh ? free : []).map(b=>new Option(b.id+(b===closest?' · nearest':''),b.id)));
   select.value = free.some(b=>b.id===selected) ? selected : closest?.id || '';
   select.disabled = !state.fresh || !free.length;
+  select.closest?.('.booking-row')?.toggleAttribute('hidden', !state.fresh);
   if(select.disabled) select.replaceChildren(new Option(state.fresh?'Lot full':'No current data',''));
   el('book').disabled = pending || !state.fresh || !free.length || !!state.mine;
   el('book').textContent = state.username ? 'Reserve selected bay' : 'Log in to reserve';
@@ -109,7 +110,7 @@ el('cancel-hold').onclick=()=>act('cancel',{});
 el('logout').onclick=()=>act('logout',{});
 el('try-demo').onclick=()=>{
   const demo=document.querySelector('.demo');
-  demo.open=true;demo.scrollIntoView({block:'start'});el('search').focus({preventScroll:true});
+  demo.scrollIntoView({block:'start'});el('search').focus({preventScroll:true});
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});
 async function poll(){await refresh();setTimeout(poll,5000);}
