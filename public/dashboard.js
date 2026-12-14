@@ -23,6 +23,7 @@ async function start() {
     const closest = nearest();
     const free = bays.filter(bay => !bay.occupied).length;
     byId('total').textContent = bays.length;
+    byId('closest').disabled=!closest;
     byId('free').textContent = free;
     byId('busy').textContent = bays.length - free;
     byId('near').textContent = closest?.label || 'Full';
@@ -31,7 +32,7 @@ async function start() {
       byId('row' + row).replaceChildren(...bays.filter(bay => bay.label.startsWith(row)).map(bay => bayButton(bay, true, closest)));
     }
     const query = byId('search').value.trim().toLowerCase();
-    const matches = bays.filter(bay => (bay.label + ' ' + (bay.occupied ? 'occupied' : 'available')).toLowerCase().includes(query));
+    const matches = bays.filter(bay => (byId('available-only').getAttribute('aria-pressed')!=='true' || !bay.occupied) && (bay.label + ' ' + (bay.occupied ? 'occupied' : 'available')).toLowerCase().includes(query));
     byId('results').replaceChildren(...matches.map(bay => bayButton(bay, false, closest)));
     if (!matches.length) byId('results').textContent = 'No matching bays.';
     byId('selection').textContent = 'Bay ' + selected.label;
@@ -40,7 +41,16 @@ async function start() {
     byId('toggle').textContent = selected.occupied ? 'Simulate departure' : 'Simulate arrival';
   }
   byId('toggle').onclick = () => { selected.occupied = !selected.occupied; render(); };
-  byId('reset').onclick = () => { bays.forEach((bay,i) => bay.occupied = original[i]); selected = nearest() || bays[0]; byId('search').value = ''; render(); };
+  byId('available-only').onclick = e => {
+    const button=e.currentTarget;
+    button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+    render();
+  };
+  byId('closest').onclick = () => {
+    selected=nearest() || selected;
+    byId('search').value='';render();byId('toggle').focus();
+  };
+  byId('reset').onclick = () => { bays.forEach((bay,i) => bay.occupied = original[i]); selected = nearest() || bays[0]; byId('available-only').setAttribute('aria-pressed','false'); byId('search').value = ''; render(); };
   byId('search').oninput = render;
   render();
 }

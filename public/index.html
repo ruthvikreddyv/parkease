@@ -4,13 +4,14 @@
 <section class="panel" id="live"><div class="title"><h2>CCTV parking</h2><small id="feed">Connecting…</small></div>
 <p id="live-message" role="status">Checking the camera feed.</p>
 <div id="live-map" aria-label="Calibrated parking bays"></div>
-<label for="live-bay">Parking bay</label><select id="live-bay" disabled></select>
-<button id="book" disabled>Reserve selected bay</button>
+<p id="live-key" hidden>Green · Free &nbsp; / &nbsp; Amber · Held &nbsp; / &nbsp; Grey · Occupied &nbsp; / &nbsp; Lime outline · Selected</p>
+<div class="booking-row"><label for="live-bay">Parking bay</label><select id="live-bay" disabled></select>
+<button id="book" disabled>Reserve selected bay</button></div><button id="try-demo" hidden>Explore saved simulation ↓</button>
 <p id="booking-message" aria-live="polite"></p>
-<div id="reservation" hidden><span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
+<div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
 <a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
 <details class="demo"><summary>Explore the saved parking simulation</summary><section class="metrics" aria-label="Availability"><div><span>Total spaces</span><strong id="total">—</strong></div><div><span>Available</span><strong id="free">—</strong></div><div><span>Occupied</span><strong id="busy">—</strong></div><div class="highlight"><span>Nearest available</span><strong id="near">—</strong></div></section>
 <section class="workspace"><article class="panel"><div class="title"><h2>Lot map</h2><small id="mode">Saved snapshot</small></div><p>Select a bay to inspect its status.</p><div class="lot"><div class="row" id="rowA"></div><div class="aisle"><span>Drive aisle</span></div><div class="row" id="rowB"></div><div class="entrance">Entrance ↑</div></div><div class="legend"><span>Available</span><span>Occupied</span><span>Nearest</span></div></article>
-<aside class="panel"><h2>Bay finder</h2><label for="search">Search by bay or status</label><input id="search" type="search" placeholder="Try B3 or available"><div id="results" aria-label="Matching bays"></div><div class="detail"><h3 id="selection">Select a bay</h3><p id="status" aria-live="polite"></p><button id="toggle" disabled>Change demo occupancy</button></div><button class="quiet" id="reset">Restore saved snapshot</button></aside></section>
+<aside class="panel"><h2>Bay finder</h2><label for="search">Search by bay or status</label><input id="search" type="search" placeholder="Try B3 or available"><div class="choices"><button type="button" id="available-only" aria-pressed="false">Free only</button><button type="button" id="closest">Find nearest</button></div><div id="results" aria-label="Matching bays"></div><div class="detail"><h3 id="selection">Select a bay</h3><p id="status" aria-live="polite"></p><button id="toggle" disabled>Change demo occupancy</button></div><button class="quiet" id="reset">Restore saved snapshot</button></aside></section>
 </details><section id="capture" class="panel capture"><img src="/capture.webp" alt="Original ParkEase camera capture of the marked model parking lot"><div><h2>Camera capture</h2><p>The original OpenCV project checks cropped bay images for cars. This demo starts with detector results from the saved crops. You can change a bay to see how availability and the nearest-space recommendation respond.</p><a href="https://github.com/ruthvikreddyv/parkeasee/blob/fe30b60c9e8d86d81a661445b66cc047dfb26aa0/demo.webm">View original recording →</a></div></section></main>
 <footer>ParkEase · Smart parking demo</footer></body></html>

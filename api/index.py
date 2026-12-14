@@ -188,8 +188,9 @@ def state():
         data = lot(conn)
         active = conn.execute(select(holds).where(holds.c.expires>time.time())).all()
     mine = next(({"bay":h.bay,"expires":h.expires} for h in active if current and h.driver==current.id),None)
-    return jsonify(snapshot=data,holds=[h.bay for h in active],mine=mine,
-                   username=current.name if current else None,fresh=time.time()-data.get("observed",0)<STALE_SECONDS,configured=True)
+    now = time.time()
+    return jsonify(serverTime=now,validUntil=data.get("observed",0)+STALE_SECONDS,snapshot=data,holds=[h.bay for h in active],mine=mine,
+                   username=current.name if current else None,fresh=now-data.get("observed",0)<STALE_SECONDS,configured=True)
 
 
 @app.post("/api/book")

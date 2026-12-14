@@ -7,3 +7,13 @@
 #live-map text{text-anchor:middle;dominant-baseline:middle;fill:white;pointer-events:none;font-size:17px}
 #live select{min-width:120px;padding:10px;border:1px solid var(--line);border-radius:8px}
 button:disabled{opacity:.55;cursor:default}
+
+#feed{background:#eef0eb;padding:6px 14px;border-radius:99px;font-weight:700}
+#feed[data-live=true],#try-demo,.choices button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#live-map polygon.chosen{stroke:var(--lime);stroke-width:6}
+#remaining{font-size:1.25rem;font-variant-numeric:tabular-nums;display:block}
+#reservation{padding:18px;border-radius:14px;background:#ecf6d4;margin:16px 0}
+.booking-row,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.choices button{flex:1;padding:10px;font-weight:600}
+#live-key{font-size:.88rem}
+@media(max-width:550px){.booking-row>*{width:100%}#try-demo{width:100%}}
