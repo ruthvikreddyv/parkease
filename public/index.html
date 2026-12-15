@@ -2,53 +2,44 @@
 
 <div class="mast">
 <header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a>
-<nav><a href="#map">Simulator</a><a href="#live">Live parking</a><a href="#hyderabad">3D tour</a></nav>
-<div class="auth"><a href="/login/">Log in</a><a class="light" href="/signup/">Sign up</a></div></header>
-<div class="hero"><div class="intro">
-<div class="location"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10Q20 15 12 23Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> HYDERABAD &nbsp; / &nbsp; PARKING DEMO</div>
-<h1>Find your <em>spot.</em></h1>
-<p>Pick a bay, simulate an arrival and see which free space is closest to the entrance.</p>
-<div class="actions"><a class="primary" href="#map">Explore the lot <span>↘</span></a><a class="watch" href="#hyderabad"><i>▶</i> Watch 3D tour</a></div>
-</div><img class="garage" src="/garage.svg" alt="Illustrated parking lot with a highlighted route to an open bay"></div></div>
+<nav id="nav"><a href="#map">Parking map</a><a href="#hyderabad">3D tour</a><a href="#how-it-works">How it works</a><a href="#live">Live parking</a></nav>
+<div class="auth"><a href="/login/">Log in</a><a class="light" href="/signup/">Sign up <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button></div></header>
+<div class="hero"><img src="/arrival.webp" alt="" fetchpriority="high" width="2172" height="724">
+<div class="intro"><div class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Hyderabad, India</div>
+<h1>Find your <br><em>spot.</em></h1>
+<p>Choose a bay and follow the route in our Hyderabad parking simulator.</p>
+<div class="actions"><a class="primary" href="#map">Explore lot <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="watch" href="#hyderabad"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> Watch 3D tour</a></div></div></div></div>
 <main>
 <section class="demo" id="map">
-<div class="title"><h2>Parking simulator</h2><button class="reset" id="reset">↺ &nbsp;Reset lot</button></div>
+<div class="title map-title"><div><small>01 &nbsp; / &nbsp; SIMULATOR</small><h2>Parking map</h2></div><button class="reset" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.5 11a9 9 0 1 1 2 7"/></svg> Reset lot</button></div>
 <div class="layout">
 <article class="panel">
-<div class="title"><h3>Lot overview</h3><small id="mode">Saved snapshot</small></div>
-<div class="counts" aria-live="polite"><div><b id="free">–</b> Available</div><div><b id="busy">–</b> Occupied</div><div><b id="total">–</b> Total bays</div></div>
-<div class="lot"><div class="row" id="rowA"></div><div class="aisle"><span>→</span><span>→</span></div><div class="row" id="rowB"></div><div class="entry">↑ &nbsp; ENTRANCE</div></div>
-<div class="legend"><span>Available</span><span>Occupied</span><span>Selected</span></div>
-</article>
+<div class="deck-head"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM9 17V7h4a3 3 0 0 1 0 6H9"/></svg> Level P1</h3><div class="views"><button id="plan" aria-pressed="true">Top view</button><button id="tilt" aria-pressed="false">3D view</button></div></div>
+<div class="counts" aria-live="polite"><div><b id="free">–</b> Free</div><div><b id="busy">–</b> Occupied</div><div><b id="total">–</b> Total</div><div id="gauge" aria-hidden="true"></div></div>
+<div class="stage"><div class="lot"><div class="row" id="rowA"></div>
+<div class="aisle"><span>IN ›</span><span>› › ›</span></div>
+<div class="row" id="rowB"></div>
+<svg class="directions" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="directions"/></svg></div></div>
+<div class="legend"><span>Available</span><span>Occupied</span><span>Selected</span></div></article>
 <aside class="panel">
-<div class="title"><h3>Bay finder</h3><button id="closest" title="Select nearest free bay">Nearest · <b id="near">–</b></button></div>
+<div class="title"><h3>Find a bay</h3><button id="closest" title="Select nearest free bay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> Nearest <b id="near">–</b></button></div>
 <div class="searchbar"><input type="search" aria-label="Search by bay or status" id="search" placeholder="Search bay or status"><button id="available-only" aria-pressed="false">Free only</button></div>
 <div id="results" aria-label="Matching bays"></div>
-<div class="detail"><small>YOUR SELECTION</small><h3 id="selection">Choose a bay</h3><p id="status" role="status">Select a bay on the map.</p><button id="toggle" disabled>Simulate arrival</button></div>
+<div class="detail"><small>SELECTED BAY</small><span id="mode"></span><h3 id="selection">Choose a bay</h3><p id="status" role="status">Select a bay on the map.</p><button id="toggle" disabled>Simulate arrival</button></div>
 </aside></div></section>
-<section class="panel" id="live"><div class="title"><h2>Live parking</h2><small id="feed">Connecting…</small></div>
-<p id="live-message" role="status">Checking the camera feed.</p>
-<div id="live-map" aria-label="Calibrated parking bays"></div>
-<p id="live-key" hidden>Green · Free &nbsp; / &nbsp; Amber · Held &nbsp; / &nbsp; Grey · Occupied &nbsp; / &nbsp; Lime outline · Selected</p>
-<div class="booking-row"><label for="live-bay">Parking bay</label><select id="live-bay" disabled></select>
-<button id="book" disabled>Reserve selected bay</button></div><button id="try-demo" hidden>Try the simulator ↑</button>
-<p id="booking-message" aria-live="polite"></p>
-<div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
-<a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
-
 <section id="hyderabad" aria-labelledby="tour-title">
-  <div class="title"><h2 id="tour-title">Hyderabad 3D demo</h2><small>Simulation</small></div>
-  <video controls controlslist="nodownload" playsinline preload="metadata" width="1280" height="720" poster="/poster.webp" aria-label="Simulated parking in Hyderabad with on-screen captions">
+  <div class="title"><div><small>02 &nbsp; / &nbsp; 3D TOUR</small><h2 id="tour-title">Hyderabad drive-through</h2></div><span class="duration">00:46</span></div>
+  <video controls controlslist="nodownload" playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Simulated parking in Hyderabad with on-screen captions">
     <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
   </video>
 </section>
 <section id="how-it-works" aria-labelledby="route-title">
-  <div class="route-head"><h2 id="route-title">How ParkEase works</h2><p>Move along the road or select a step.</p></div>
-  <div class="journey">
+  <div class="route-head"><div><small>03 &nbsp; / &nbsp; THE JOURNEY</small><h2 id="route-title">How ParkEase works</h2></div><button id="drive"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> <span>Play journey</span></button></div>
+  <p class="hint">Move along the road or tap a stop to follow the car.</p><div class="journey">
     <svg class="road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
       <defs><path id="lane" d="M0 60H1200"/></defs>
-      <use href="#lane" stroke="#54637a" stroke-width="72"/>
-      <use href="#lane" stroke="#26374c" stroke-width="68"/>
+      <use href="#lane" stroke="#515654" stroke-width="72"/>
+      <use href="#lane" stroke="#303332" stroke-width="68"/>
       <use href="#lane" stroke="#8496a9" stroke-width="3" stroke-dasharray="14 14"/>
     </svg>
     <div class="progress" aria-hidden="true"></div>
@@ -64,9 +55,9 @@
       <svg viewBox="0 0 84 46">
         <rect x="10" y="1" width="15" height="44" rx="4" fill="#050e18"/>
         <rect x="59" y="1" width="15" height="44" rx="4" fill="#050e18"/>
-        <path d="M4 10Q6 4 14 4H67Q81 5 82 16V30Q81 41 67 42H14Q6 42 4 36Z" fill="#bafa4e" stroke="#e3ffa5" stroke-width="2"/>
+        <path d="M4 10Q6 4 14 4H67Q81 5 82 16V30Q81 41 67 42H14Q6 42 4 36Z" fill="#d5fa24" stroke="#e3ffa5" stroke-width="2"/>
         <path d="M16 9L50 7L64 11Q69 23 64 35L50 39L16 37Q10 23 16 9" fill="#17293e"/>
-        <path d="M21 11L48 10L52 14V32L48 36L21 35Z" fill="#bafa4e"/>
+        <path d="M21 11L48 10L52 14V32L48 36L21 35Z" fill="#d5fa24"/>
         <rect x="26" y="13" width="20" height="20" rx="4" fill="#395169"/>
         <path d="M56 11L63 13L59 32Z" fill="#567691"/>
         <path d="M77 10L79 17M77 36L79 29" stroke="white" stroke-width="4"/>
@@ -79,4 +70,14 @@
   </div>
 </section>
 <script type="module" src="/journey.js"></script>
+<section class="panel" id="live"><div class="title"><h2>Live parking</h2><small id="feed">Connecting…</small></div>
+<p id="live-message" role="status">Checking the camera feed.</p>
+<div id="live-map" aria-label="Calibrated parking bays"></div>
+<p id="live-key" hidden>Green · Free &nbsp; / &nbsp; Amber · Held &nbsp; / &nbsp; Grey · Occupied &nbsp; / &nbsp; Lime outline · Selected</p>
+<div class="booking-row"><label for="live-bay">Parking bay</label><select id="live-bay" disabled></select>
+<button id="book" disabled>Reserve selected bay</button></div><button id="try-demo" hidden>Try the simulator ↑</button>
+<p id="booking-message" aria-live="polite"></p>
+<div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
+<a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
+
 </main><footer>ParkEase &nbsp; / &nbsp; Hyderabad <a href="#">Back to top ↑</a></footer></body></html>

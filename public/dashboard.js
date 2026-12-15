@@ -1,4 +1,23 @@
 const byId = id => document.getElementById(id);
+const menu = byId('menu');
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  byId('nav').classList.toggle('expanded', open);
+}
+menu.onclick = () => showMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    showMenu(false); menu.focus();
+  }
+});
+document.addEventListener('click', e => { if (!menu.contains(e.target)) showMenu(false); });
+for (const view of ['plan','tilt']) {
+  byId(view).onclick = () => {
+    document.querySelector('.stage').classList.toggle('angled',view==='tilt');
+    for(const id of ['plan','tilt']) byId(id).setAttribute('aria-pressed',String(id===view));
+  };
+}
+
 async function start() {
   const response = await fetch('/snapshot.json');
   if (!response.ok) throw new Error('Snapshot unavailable');
@@ -17,18 +36,27 @@ async function start() {
     button.title = bay.label + ' · ' + state;
     button.setAttribute('aria-label', bay.label + ', ' + state);
     button.setAttribute('aria-pressed', String(selected === bay));
-    button.onclick = () => { selected = bay; render(); byId('toggle').focus({preventScroll:true}); if(window.matchMedia('(max-width:780px)').matches)byId('toggle').scrollIntoView({block:'nearest'}); };
+    button.onclick = () => { selected = bay; render(); byId('toggle').focus({preventScroll:true}); if(window.matchMedia('(max-width:850px)').matches)byId('toggle').scrollIntoView({block:'nearest'}); };
     return button;
   }
   function render() {
     const closest = nearest();
     const free = bays.filter(bay => !bay.occupied).length;
+    const x = (Number(selected.label.slice(1)) - .5) * 200;
+    const dest = selected.label[0] === 'A' ? 0 : 100;
+    byId('directions').setAttribute('d',selected.occupied ? '' :
+      'M0 50 H'+(x-40)+' Q'+x+' 50 '+x+' '+dest);
+    byId('gauge').replaceChildren(...bays.map(b => {
+      const tick = document.createElement('i');
+      tick.className = b.occupied ? 'busy' : '';
+      return tick;
+    }));
     byId('total').textContent = bays.length;
     byId('closest').disabled=!closest;
     byId('free').textContent = free;
     byId('busy').textContent = bays.length - free;
     byId('near').textContent = closest?.label || 'Full';
-    byId('mode').textContent = bays.some((bay,i) => bay.occupied !== original[i]) ? 'Simulated occupancy' : 'Saved snapshot';
+    byId('mode').textContent = bays.some((bay,i) => bay.occupied !== original[i]) ? 'Modified' : 'Snapshot';
     for (const row of ['A','B']) {
       byId('row' + row).replaceChildren(...bays.filter(bay => bay.label.startsWith(row)).map(bay => bayButton(bay, true, closest)));
     }
@@ -40,7 +68,7 @@ async function start() {
     byId('results').replaceChildren(...matches.map(bay => bayButton(bay, false, closest)));
     if (!matches.length) byId('results').textContent = 'No matching bays.';
     byId('toggle').dataset.busy=String(selected.occupied);
-    byId('selection').textContent = 'Bay ' + selected.label;
+    byId('selection').textContent = selected.label;
     byId('status').textContent = selected.occupied ? 'Occupied' : selected === closest ? 'Available · Nearest to entrance' : 'Available';
     byId('toggle').disabled = false;
     byId('toggle').textContent = selected.occupied ? 'Simulate departure' : 'Simulate arrival';
