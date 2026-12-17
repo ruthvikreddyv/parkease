@@ -52,6 +52,12 @@ async function start() {
       return tick;
     }));
     byId('total').textContent = bays.length;
+    for(const row of ['A','B']){
+      const list=bays.filter(b=>b.label.startsWith(row));
+      const count=list.filter(b=>!b.occupied).length;
+      byId('spaces'+row).textContent=count+' of '+list.length+' free';
+      byId('fill'+row).style.width=(list.length?100*count/list.length:0)+'%';
+    }
     byId('closest').disabled=!closest;
     byId('free').textContent = free;
     byId('busy').textContent = bays.length - free;

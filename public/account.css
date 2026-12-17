@@ -78,3 +78,12 @@ aside:after{content:"";position:absolute;inset:0;pointer-events:none;background:
 }
 @media(prefers-reduced-motion:no-preference){:is(main>section h1)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
 @media(max-width:540px){:is(main>section h1)::before{width:35px;height:35px;margin-right:10px}}
+
+@media(prefers-reduced-motion:no-preference){
+ main section{position:relative;isolation:isolate;overflow:clip}
+ main section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 70% 40%,#ffffff66,transparent 22%),linear-gradient(120deg,#637e26,#637e26cc);animation:inkSweep .73s cubic-bezier(.65,0,.25,1) both}
+ @keyframes inkSweep{0%{clip-path:ellipse(0% 82% at -10% 55%)}42%{clip-path:ellipse(78% 105% at 45% 50%)}100%{clip-path:ellipse(0% 90% at 110% 35%);visibility:hidden}}
+}
+
+@media(min-width:801px){main:has([data-mode=signup]) aside{order:2}aside{view-transition-name:lot}main section{view-transition-name:driver}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(lot),::view-transition-group(driver){animation-duration:.56s}}

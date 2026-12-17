@@ -228,3 +228,20 @@ body::after{background-image:linear-gradient(#b9ef3b19 1px,transparent 1px),line
 }
 @media(prefers-reduced-motion:no-preference){:is(#tour-title)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
 @media(max-width:540px){:is(#tour-title)::before{width:35px;height:35px;margin-right:10px}}
+
+@media(prefers-reduced-motion:no-preference){
+ :is(.space-bars>div){animation:panelFlow .54s cubic-bezier(.2,.8,.3,1) backwards;transition:translate .28s,box-shadow .28s}
+ :is(.space-bars>div):nth-child(2){animation-delay:.065s}
+ :is(.space-bars>div):nth-child(3){animation-delay:.13s}
+ :is(.space-bars>div):nth-child(n+4){animation-delay:.2s}
+ :is(.space-bars>div):is(:hover,:focus-visible){translate:0 -3px;box-shadow:0 14px 30px #06163624}
+ @keyframes panelFlow{from{opacity:.2;transform:perspective(770px) rotateX(-12deg) translateY(16px)}}
+}
+
+.space-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.space-bars div{background:#ffffff0c;border:1px solid #fff2;padding:13px;border-radius:15px;font-size:13px}
+.space-bars span{float:right;color:#dbfa80}
+.space-bars i,.space-bars b{display:block;height:5px;border-radius:8px;background:#fff2;clear:both}
+.space-bars i{margin-top:10px}.space-bars b{width:0;background:#dbfa32}
+@media(prefers-reduced-motion:no-preference){.space-bars b{transition:width .55s}.demo .views button{transition:background .4s,color .3s}.demo:has(#tilt[aria-pressed=true]) .panel:first-child{background:linear-gradient(160deg,#172d38,#101413)}}
+@media(max-width:500px){.space-bars span{display:block;float:none;margin-top:5px}}
