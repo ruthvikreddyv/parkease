@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Hyderabad parking simulator</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Hyderabad parking simulator</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body><div class="rv-bar"><span>Ruthvik Reddy</span><a href="https://ruthvik-portfolio-gules.vercel.app/#projects" target="_blank" rel="noopener noreferrer">Portfolio <span aria-hidden="true">↗</span></a></div>
 
 <div class="mast">
 <header><a class="brand" href="/"><img alt="" src="/mark.svg">ParkEase</a>
-<nav id="nav"><a href="#map">Parking map</a><a href="#hyderabad">3D tour</a><a href="#how-it-works">How it works</a><a href="#live">Live parking</a></nav>
+<nav id="nav"><a href="#map">Parking map</a><a href="#hyderabad">Video tour</a><a href="#how-it-works">How it works</a><a href="#live">Live parking</a></nav>
 <div class="auth"><a href="/login/">Log in</a><a class="light" href="/signup/">Sign up <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button></div></header>
 <div class="hero"><img src="/arrival.webp" alt="" fetchpriority="high" width="2172" height="724">
 <div class="intro"><div class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Hyderabad, India</div>
-<h1>Find your <br><em>spot.</em></h1>
-<p>Choose a bay and follow the route in our Hyderabad parking simulator.</p>
-<div class="actions"><a class="primary" href="#map">Explore lot <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="watch" href="#hyderabad"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> Watch tour</a></div></div></div></div>
+<h1>Park in<br><em>Hyderabad.</em></h1>
+<p>Select a free bay below. The simulator will draw your route from the entrance.</p>
+<div class="preview-lot" hidden><div><strong>Level P1 · Simulator</strong><span id="preview-count"></span></div><div id="preview-bays"></div><small>Green bays are available</small></div><div class="actions"><a class="primary" href="#map">Explore lot <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="watch" href="#hyderabad"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> Watch tour</a></div></div></div></div>
 <main>
 <section class="demo" id="map">
 <div class="title map-title"><div><small>01 &nbsp; / &nbsp; SIMULATOR</small><h2>Parking map</h2></div><button class="reset" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.5 11a9 9 0 1 1 2 7"/></svg> Reset lot</button></div>
@@ -80,4 +80,23 @@
 <div id="reservation" hidden><strong id="remaining"></strong> <span id="my-hold"></span> <button id="cancel-hold">Cancel reservation</button></div>
 <a id="driver" href="/login/">Log in to book</a> <button id="logout" hidden>Log out</button></section>
 
-</main><footer>ParkEase &nbsp; / &nbsp; Hyderabad <a href="#">Back to top ↑</a></footer></body></html>
+</main><footer>ParkEase &nbsp; / &nbsp; Hyderabad <a href="#">Back to top ↑</a></footer><script>
+(()=>{
+ const source=document.querySelector('.demo'),panel=document.querySelector('.preview-lot'),list=document.getElementById('preview-bays');
+ function refresh(){
+  const items=source.querySelectorAll('.row .bay');
+  if(!items.length)return;
+  panel.hidden=false;
+  document.getElementById('preview-count').textContent=document.getElementById('free').textContent+' / '+items.length+' free';
+  list.replaceChildren(...Array.from(items,b=>{
+   const el=document.createElement('button');
+   el.type='button';el.textContent=b.textContent;el.disabled=b.dataset.state==='occupied';
+   el.setAttribute('aria-label','Route to '+b.textContent+(el.disabled?', occupied':''));
+   el.onclick=()=>{b.click();location.hash='map';source.scrollIntoView({block:'start'});document.querySelector('#row'+el.textContent[0]+' .bay:nth-child('+Number(el.textContent.slice(1))+')')?.focus({preventScroll:true})};
+   return el;
+  }));
+ }
+ new MutationObserver(refresh).observe(document.getElementById('rowA'),{childList:true});
+ refresh();
+})();
+</script></body></html>

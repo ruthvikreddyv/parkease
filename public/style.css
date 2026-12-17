@@ -245,3 +245,23 @@ body::after{background-image:linear-gradient(#b9ef3b19 1px,transparent 1px),line
 .space-bars i{margin-top:10px}.space-bars b{width:0;background:#dbfa32}
 @media(prefers-reduced-motion:no-preference){.space-bars b{transition:width .55s}.demo .views button{transition:background .4s,color .3s}.demo:has(#tilt[aria-pressed=true]) .panel:first-child{background:linear-gradient(160deg,#172d38,#101413)}}
 @media(max-width:500px){.space-bars span{display:block;float:none;margin-top:5px}}
+
+.rv-bar{width:100%;box-sizing:border-box;background:#10191e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px clamp(14px,5vw,92px);font:600 13px/1.2 system-ui,sans-serif;position:relative;z-index:12;letter-spacing:.01em}
+.rv-bar>span{display:inline-flex;align-items:center;gap:10px}
+.rv-bar>span:before{content:"";display:inline-block;width:12px;height:12px;background:#d6ff65;border-radius:50% 50% 0 50%;transform:rotate(-45deg)}
+.rv-bar>a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 17px;border-radius:40px;background:#d6ff65;color:#0b141e;font:700 13px/1.25 system-ui,sans-serif;text-decoration:none;transition:background .25s;min-height:32px;box-sizing:border-box}
+.rv-bar>a:hover,.rv-bar>a:focus-visible{background:white;color:#111}
+.rv-bar>a span{transition:translate .25s}.rv-bar>a:hover span{translate:2px -2px}
+@media(max-width:370px){.rv-bar{font-size:12px}.rv-bar>a{padding:8px 12px}}
+
+.hero .intro h1{font-size:clamp(48px,6vw,92px);line-height:.97;letter-spacing:-.065em}
+.hero:after{background:linear-gradient(90deg,#050807dd,transparent 78%)}
+.preview-lot{width:min(370px,100%);margin:22px 0;padding:17px 18px;border:1px solid #ffffff40;border-radius:22px;background:#111918dc;backdrop-filter:blur(16px);color:white}
+.preview-lot>div:first-child{display:flex;justify-content:space-between;font-size:14px}
+#preview-count{color:#d6ff65}
+#preview-bays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:15px 0}
+#preview-bays button{min-height:44px;border-radius:8px;background:#dcff77;border:0;color:#162318;font-size:14px;font-weight:700;cursor:pointer;transition:translate .22s}
+#preview-bays button:disabled{color:#becacb;background:#334040;cursor:default}
+#preview-bays button:enabled:hover{translate:0 -4px;background:#fff}
+.preview-lot small{color:#d1dfd1;font-size:12px;letter-spacing:0;text-transform:none}
+@media(max-width:650px){.hero .intro h1{font-size:clamp(38px,11vw,58px)}}
