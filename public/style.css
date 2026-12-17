@@ -182,3 +182,49 @@ h2{font-size:29px}h3{font-size:18px}.legend{gap:14px;font-size:12px}
 }
 @media(min-width:851px) and (max-width:1000px){#gauge{width:15%}}
 @media(max-width:370px){.actions{gap:10px}.watch,.primary{gap:6px}}
+
+
+/* Depth is confined to decorative layers so controls retain their hit areas. */
+body{isolation:isolate}
+body::before,body::after{content:"";pointer-events:none;position:fixed;z-index:-1;inset:0}
+body::before{background:radial-gradient(ellipse at 8% 16%,#1a3034,transparent 49%),radial-gradient(ellipse at 94% 75%,#182319,transparent 48%),#090e11}
+body::after{background-image:linear-gradient(#b9ef3b19 1px,transparent 1px),linear-gradient(90deg,#b9ef3b19 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(105deg,#000,transparent 50%,#000)}
+:is(nav,.panel,.booking-row,#how-it-works){box-shadow:inset 0 1px #ffffff22,0 3px 0 #b9ef3b20,0 15px 35px -21px #00132977}
+@media(prefers-reduced-motion:no-preference){
+ body::before{background-size:113% 116%;animation:ambientDrift 18s ease-in-out infinite alternate}
+ body::after{animation:latticeDrift 28s ease-in-out infinite alternate}
+ @keyframes ambientDrift{to{background-position:100% 92%}}
+ @keyframes latticeDrift{to{background-position:64px 32px}}
+ @keyframes settleIn{from{opacity:.45;translate:0 10px}}
+ @keyframes floatBadge{to{transform:perspective(430px) translateY(-5px) rotateX(8deg) rotateY(21deg) rotateZ(5deg)}}
+ @media(hover:hover){:is(nav,.panel,.booking-row,#how-it-works):hover{box-shadow:inset 0 1px #ffffff38,0 4px 0 #b9ef3b44,0 18px 44px -20px #00132966}}
+}
+@media print{body::before,body::after{display:none}}
+
+#map .stage{background:radial-gradient(ellipse at 50% 0,#38504a,transparent 74%),repeating-linear-gradient(115deg,#ffffff06 0 1px,transparent 1px 38px),#0a1011}
+#live,#how-it-works{background:linear-gradient(120deg,#172220,#0b1115);border:1px solid #40504b;border-radius:24px}
+#live{padding:clamp(17px,3vw,36px)}
+@media(prefers-reduced-motion:no-preference){
+ #map,#hyderabad,#how-it-works,#live{animation:settleIn .55s ease-out}
+ .bay.available:hover{box-shadow:0 0 19px #adffac66}
+ #map .stage{background-size:140% 115%,auto,auto;animation:ambientDrift 12s infinite alternate ease-in-out}
+}
+:is(#live h2,#route-title)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:42px;height:42px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M11%2051H43A9%209%200%201%200%2043%2033H21A9%209%200%201%201%2021%2015H49%20M42%208L51%2015%2042%2022%22%20stroke%3D%22%231b340f%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#dbfa32;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #dbfa32,0 6px #1b340f88,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(#live h2,#route-title)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(#live h2,#route-title)::before{width:35px;height:35px;margin-right:10px}}
+
+:is(#tour-title)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:42px;height:42px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2015H54V49H10Z%20M27%2024L41%2032%2027%2040Z%22%20stroke%3D%22%23163e31%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#b0ebd3;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #b0ebd3,0 6px #163e3188,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(#tour-title)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(#tour-title)::before{width:35px;height:35px;margin-right:10px}}

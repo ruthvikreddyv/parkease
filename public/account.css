@@ -46,3 +46,35 @@ input,nav{background:#1d201e;border-color:#353a37}
 #notice:not(:empty){color:#ffc6b4;background:#3b221e}
 :focus-visible{outline-color:#dbfa32}
 @media(max-width:480px){.brand{font-size:21px;gap:7px}.brand img{width:32px}.back{font-size:12px}}
+
+
+/* Depth is confined to decorative layers so controls retain their hit areas. */
+body{isolation:isolate}
+body::before,body::after{content:"";pointer-events:none;position:fixed;z-index:-1;inset:0}
+body::before{background:radial-gradient(ellipse at 8% 16%,#1a3034,transparent 49%),radial-gradient(ellipse at 94% 75%,#182319,transparent 48%),#090e11}
+body::after{background-image:linear-gradient(#b9ef3b19 1px,transparent 1px),linear-gradient(90deg,#b9ef3b19 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(105deg,#000,transparent 50%,#000)}
+:is(nav,.panel,.booking-row,#how-it-works){box-shadow:inset 0 1px #ffffff22,0 3px 0 #b9ef3b20,0 15px 35px -21px #00132977}
+@media(prefers-reduced-motion:no-preference){
+ body::before{background-size:113% 116%;animation:ambientDrift 18s ease-in-out infinite alternate}
+ body::after{animation:latticeDrift 28s ease-in-out infinite alternate}
+ @keyframes ambientDrift{to{background-position:100% 92%}}
+ @keyframes latticeDrift{to{background-position:64px 32px}}
+ @keyframes settleIn{from{opacity:.45;translate:0 10px}}
+ @keyframes floatBadge{to{transform:perspective(430px) translateY(-5px) rotateX(8deg) rotateY(21deg) rotateZ(5deg)}}
+ @media(hover:hover){:is(nav,.panel,.booking-row,#how-it-works):hover{box-shadow:inset 0 1px #ffffff38,0 4px 0 #b9ef3b44,0 18px 44px -20px #00132966}}
+}
+@media print{body::before,body::after{display:none}}
+
+body{min-height:100vh}main>section{border:1px solid #385145;border-radius:24px;background:#101819e8;padding:clamp(19px,2.4vw,34px);box-shadow:0 6px #1b2c28,0 26px 60px #0005}
+aside:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,#eaffb520 46%,transparent 55%);background-size:250% 100%}
+@media(prefers-reduced-motion:no-preference){main{animation:settleIn .5s ease-out}aside:after{animation:headlights 6s ease-in-out infinite alternate}@keyframes headlights{to{background-position:100% 0}}}
+
+:is(main>section h1)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:44px;height:44px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M19%2055V10H36A13%2013%200%200%201%2036%2036H19%22%20stroke%3D%22%2321340a%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#dbfa32;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #dbfa32,0 6px #21340a88,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(main>section h1)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(main>section h1)::before{width:35px;height:35px;margin-right:10px}}
