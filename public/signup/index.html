@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Create a ParkEase driver account to manage your parking."><title>Create account · ParkEase</title>
   <link rel="icon" href="/mark.svg">
-  <link rel="stylesheet" href="/account.css">
-  <script defer src="/account.js"></script>
+  <link rel="stylesheet" href="/account.css?v=drive">
+  <script defer src="/account.js?v=drive"></script>
 </head>
 <body><style>a.rr-orbit {
   position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(20px + env(safe-area-inset-bottom)); z-index:99;
@@ -28,12 +28,13 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
   <main>
     <aside aria-label="Parking overview">
       <div class="lot" aria-hidden="true"><i class="parked"></i><i class=""></i><i class="parked"></i><i class="parked"></i><i class=""></i><i class="parked"></i><i class="target"></i><i class="parked"></i><i class=""></i><i class="parked"></i></div>
-      <div class="aside-copy"><h2>Find your<br>parking bay.</h2><a href="/#live">Explore parking <span aria-hidden="true">↗</span></a></div>
+      <div class="aside-copy"><h2>One account.<br>Every arrival.</h2><a href="/#live">Explore parking <span aria-hidden="true">↗</span></a></div>
     </aside>
     <section aria-labelledby="heading">
       <nav aria-label="Driver account"><a href="/login/">Log in</a><a href="/signup/" aria-current="page">Sign up</a></nav>
       <h1 id="heading">Create your account.</h1>
       <p>Register your driver details to reserve a parking bay.</p>
+      <div class="progress-box"><label for="complete">Required fields</label><span id="filled"></span><progress id="complete" value="0" max="1"></progress></div>
       <form data-mode="signup">
         <label for="full_name">Full name</label>
         <input id="full_name" name="full_name" autocomplete="name" maxlength="100" required>
@@ -49,7 +50,7 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
         <label for="confirm_password">Confirm password</label>
         <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required>
         <button type="submit" class="submit">Create account<span aria-hidden="true">→</span></button>
-        <div id="notice" role="status"></div>
+        <a class="guest" href="/#map">Explore the simulator without an account →</a><div id="notice" role="status"></div>
       </form>
     </section>
   </main>

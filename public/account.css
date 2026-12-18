@@ -95,3 +95,12 @@ aside:after{content:"";position:absolute;inset:0;pointer-events:none;background:
 .rv-bar>a:hover,.rv-bar>a:focus-visible{background:white;color:#111}
 .rv-bar>a span{transition:translate .25s}.rv-bar>a:hover span{translate:2px -2px}
 @media(max-width:370px){.rv-bar{font-size:12px}.rv-bar>a{padding:8px 12px}}
+
+.progress-box{display:grid;grid-template-columns:1fr auto;align-items:center;color:var(--muted);font-size:13px;gap:8px}
+.progress-box label{margin:0;font-weight:500}
+#filled,.guest{color:var(--lime)}
+progress{width:100%;height:6px;grid-column:1/-1;border:0;accent-color:var(--lime)}
+.guest{justify-self:center;margin-top:18px;text-align:center;font-size:14px;text-decoration:none}
+.guest:hover{text-decoration:underline}
+input:focus{box-shadow:0 0 0 6px #e0ff4a15}
+@media(max-width:720px){main{margin-bottom:90px}aside{display:block;min-height:0;height:138px;margin-bottom:16px;background:linear-gradient(90deg,#000a,transparent),url(/arrival.webp) 76% 50%/cover}.aside-copy{padding:22px}.aside-copy h2{font-size:26px;margin-bottom:10px}.aside-copy a{font-size:12px}}

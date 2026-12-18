@@ -49,3 +49,11 @@ form.addEventListener('submit', async event => {
     form.removeAttribute('aria-busy');
   }
 });
+
+const fields=Array.from(form.querySelectorAll('input[required]'));
+function progress(){
+ const n=fields.filter(input=>input.value&&input.validity.valid).length;
+ document.getElementById('complete').value=n/fields.length;
+ document.getElementById('filled').textContent=n+' of '+fields.length;
+}
+form.addEventListener('input',progress);window.addEventListener('pageshow',progress);progress();

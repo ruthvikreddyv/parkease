@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Log in to manage ParkEase parking reservations in Hyderabad."><title>Log in · ParkEase</title>
   <link rel="icon" href="/mark.svg">
-  <link rel="stylesheet" href="/account.css">
-  <script defer src="/account.js"></script>
+  <link rel="stylesheet" href="/account.css?v=drive">
+  <script defer src="/account.js?v=drive"></script>
 </head>
 <body><style>a.rr-orbit {
   position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(20px + env(safe-area-inset-bottom)); z-index:99;
@@ -28,12 +28,13 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
   <main>
     <aside aria-label="Parking overview">
       <div class="lot" aria-hidden="true"><i class="parked"></i><i class=""></i><i class="parked"></i><i class="parked"></i><i class=""></i><i class="parked"></i><i class="target"></i><i class="parked"></i><i class=""></i><i class="parked"></i></div>
-      <div class="aside-copy"><h2>Find your<br>parking bay.</h2><a href="/#live">Explore parking <span aria-hidden="true">↗</span></a></div>
+      <div class="aside-copy"><h2>Back in<br>the driver’s seat.</h2><a href="/#live">Explore parking <span aria-hidden="true">↗</span></a></div>
     </aside>
     <section aria-labelledby="heading">
       <nav aria-label="Driver account"><a href="/login/" aria-current="page">Log in</a><a href="/signup/">Sign up</a></nav>
       <h1 id="heading">Welcome back.</h1>
       <p>Log in to reserve a bay and manage your parking.</p>
+      <div class="progress-box"><label for="complete">Required fields</label><span id="filled"></span><progress id="complete" value="0" max="1"></progress></div>
       <form data-mode="login">
         <label for="username">Username</label>
         <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+" required>
@@ -42,7 +43,7 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
         <div class="password"><input id="password" name="password" type="password" autocomplete="current-password" minlength="1" maxlength="128" required><button type="button" id="toggle" aria-controls="password" aria-label="Show password">Show</button></div>
         
         <button type="submit" class="submit">Log in<span aria-hidden="true">→</span></button>
-        <div id="notice" role="status"></div>
+        <a class="guest" href="/#map">Explore the simulator without an account →</a><div id="notice" role="status"></div>
       </form>
     </section>
   </main>

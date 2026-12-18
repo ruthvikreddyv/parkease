@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Hyderabad parking simulator</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js"></script></head><body><style>a.rr-orbit {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParkEase · Hyderabad parking simulator</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css?v=drive"><script type="module" src="/live.js"></script><script type="module" src="/dashboard.js?v=drive"></script></head><body><style>a.rr-orbit {
   position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(20px + env(safe-area-inset-bottom)); z-index:99;
   display:grid; place-items:center; width:46px; height:46px; box-sizing:border-box; padding:0; margin:0;
   background:linear-gradient(145deg,#27334a,#09101c); color:white; border:1px solid #ffffffb0; border-radius:50%;
@@ -19,11 +19,12 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
 <div class="hero"><img src="/arrival.webp" alt="" fetchpriority="high" width="2172" height="724">
 <div class="intro"><div class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Hyderabad, India</div>
 <h1>Park in<br><em>Hyderabad.</em></h1>
-<p>Select a free bay below. The simulator will draw your route from the entrance.</p>
-<div class="preview-lot" hidden><div><strong>Level P1 · Simulator</strong><span id="preview-count"></span></div><div id="preview-bays"></div><small>Green bays are available</small></div><div class="actions"><a class="primary" href="#map">Explore lot <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="watch" href="#hyderabad"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> Watch tour</a></div></div></div></div>
+<p>Choose a bay, approach the gate and drive in. Try the full parking journey on a simulated lot.</p>
+<div class="preview-lot" hidden><div><strong>Level P1 · Simulator</strong><span id="preview-count"></span></div><div id="preview-bays"></div><small>Choose a green bay to plan your drive</small></div><div class="actions"><a class="primary" href="#map">Start driving <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="watch" href="#hyderabad"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> Watch tour</a></div></div></div></div>
 <main>
 <section class="demo" id="map">
 <div class="title map-title"><div><small>01 &nbsp; / &nbsp; SIMULATOR</small><h2>Parking map</h2></div><button class="reset" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.5 11a9 9 0 1 1 2 7"/></svg> Reset lot</button></div>
+<div class="trip-strip"><div><span class="trip-dot"></span><b id="trip-name">P1</b></div><span id="trip-turn"></span><button id="undo" disabled>↶ Undo</button></div>
 <div class="layout">
 <article class="panel">
 <div class="deck-head"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM9 17V7h4a3 3 0 0 1 0 6H9"/></svg> Level P1</h3><div class="views"><button id="plan" aria-pressed="true">Top view</button><button id="tilt" aria-pressed="false">Perspective</button></div></div>
@@ -32,18 +33,23 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
 <div class="aisle"><span>IN ›</span><span>› › ›</span></div>
 <div class="row" id="rowB"></div>
 <svg class="directions" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="directions"/></svg></div></div>
-<div class="legend"><span>Available</span><span>Occupied</span><span>Selected</span></div></article>
+<div class="legend"><span>Available</span><span>Occupied</span><span>Selected</span></div>
+<div id="approach"><label for="distance">Distance to entrance</label><output for="distance" id="metres">75 m</output>
+<div class="approach-track"><img src="/coupe.svg" alt=""><b>100 m</b></div>
+<input type="range" min="0" max="300" step="5" value="75" dir="rtl" id="distance" aria-describedby="range-help">
+<div class="range-ends"><span>300 m</span><span>Gate</span></div><p id="range-help" role="status"></p></div></article>
 <aside class="panel">
 <div class="title"><h3>Find a bay</h3><button id="closest" title="Select nearest free bay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> Nearest <b id="near">–</b></button></div>
 <div class="searchbar"><input type="search" aria-label="Search by bay or status" id="search" placeholder="Search bay or status"><button id="available-only" aria-pressed="false">Free only</button></div>
 <div id="results" aria-label="Matching bays"></div>
-<div class="detail"><small>SELECTED BAY</small><span id="mode"></span><h3 id="selection">Choose a bay</h3><p id="status" role="status">Select a bay on the map.</p><button id="toggle" disabled>Simulate arrival</button></div>
+<div class="detail"><small>SELECTED BAY</small><span id="mode"></span><h3 id="selection">Choose a bay</h3><p id="status" role="status">Select a bay on the map.</p><strong id="elapsed"></strong><button id="toggle" disabled>Simulate arrival</button></div>
 </aside></div></section>
 <section id="hyderabad" aria-labelledby="tour-title">
-  <div class="title"><div><small>02 &nbsp; / &nbsp; 3D TOUR</small><h2 id="tour-title">Hyderabad drive-through</h2></div><span class="duration">00:46</span></div>
+  <div class="title"><div><small>02 &nbsp; / &nbsp; VIDEO TOUR</small><h2 id="tour-title">Hyderabad drive-through</h2></div><span class="duration">00:46</span></div>
   <video controls controlslist="nodownload" playsinline preload="none" width="1280" height="720" poster="/poster.webp" aria-label="Simulated parking in Hyderabad with on-screen captions">
     <source src="/ParkEase-Hyderabad.mp4" type="video/mp4">
   </video>
+  <div class="tour-tools"><button type="button" data-skip="-10">↶ 10 s</button><button type="button" data-skip="10">10 s ↷</button><button id="replay">Replay tour</button><a href="#map">Try the route ↑</a></div>
 </section>
 <section id="how-it-works" aria-labelledby="route-title">
   <div class="route-head"><div><small>03 &nbsp; / &nbsp; THE JOURNEY</small><h2 id="route-title">How ParkEase works</h2></div><button id="drive"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg> <span>Play journey</span></button></div>

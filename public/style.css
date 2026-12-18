@@ -265,3 +265,28 @@ body::after{background-image:linear-gradient(#b9ef3b19 1px,transparent 1px),line
 #preview-bays button:enabled:hover{translate:0 -4px;background:#fff}
 .preview-lot small{color:#d1dfd1;font-size:12px;letter-spacing:0;text-transform:none}
 @media(max-width:650px){.hero .intro h1{font-size:clamp(38px,11vw,58px)}}
+
+.trip-strip,.tour-tools,.range-ends,.trip-strip>div{display:flex;align-items:center;gap:13px}
+.trip-strip{border:1px solid #38483b;border-radius:18px;background:linear-gradient(120deg,#243126,#13191a 58%);margin:22px 0 0;padding:13px 18px;flex-wrap:wrap}
+.trip-strip b{color:var(--lime);font-size:19px;letter-spacing:.035em}
+.trip-dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #ddff3220}
+#trip-turn{font-size:14px;color:#d9e5dc}
+.trip-strip button{margin-left:auto;padding:8px 12px}
+#approach{--position:75%;position:relative;margin-top:18px;padding:17px 20px;border:1px solid #33433e;border-radius:18px;background:linear-gradient(120deg,#1e2928,#0d1416);font-size:14px}
+#metres{float:right;color:var(--lime);font-weight:bold;font-size:17px}
+.approach-track{height:32px;position:relative;margin:28px 0 4px;background:repeating-linear-gradient(90deg,#ffffff4a 0 9px,transparent 9px 18px) center/100% 1px no-repeat,linear-gradient(90deg,#31383a 66.66%,#334e36 66.66%);border-block:1px solid #ffffff42}
+.approach-track b{position:absolute;bottom:0;left:66.66%;height:48px;font-size:11px;padding-left:6px;color:var(--lime);border-left:1px dashed var(--lime)}
+.approach-track img{position:absolute;left:var(--position);width:19px;top:50%;transform:translate(-50%,-50%) rotate(90deg);z-index:1;filter:drop-shadow(0 4px 4px #000)}
+#distance{display:block;cursor:pointer;width:100%;margin:0;padding:0;accent-color:var(--lime);height:26px}
+.range-ends{justify-content:space-between;font-size:11px;color:#bdcbc6}
+#range-help{font-size:13px;margin:4px 0 0;color:#ffc78d}
+#approach[data-inside=true] #range-help,#elapsed{color:var(--green)}
+#elapsed{display:block;font:600 16px/1.6 monospace}
+.trip-car{position:absolute;pointer-events:none;z-index:6;top:0;left:0;width:clamp(24px,4vw,38px);aspect-ratio:64/122;background:url(/coupe.svg) center/contain no-repeat;filter:drop-shadow(1px 3px 5px #000)}
+.trip-car:before{content:"";position:absolute;width:160%;height:45%;bottom:87%;left:-30%;background:linear-gradient(transparent,#f5ffb467);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%)}
+.bay.moving:before{opacity:0}
+.tour-tools{padding:14px 0;flex-wrap:wrap;font-size:14px}
+.tour-tools a{margin-left:auto;color:var(--lime)}
+.tour-tools button{padding:9px 13px}
+@media(max-width:620px){#trip-turn{order:3;width:100%}.trip-strip{gap:6px}.tour-tools{gap:6px}.tour-tools button{padding:8px;font-size:13px}#approach{padding:14px 18px}#metres{font-size:14px}.tour-tools a{margin:6px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#directions{animation:none}}
